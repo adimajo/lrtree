@@ -114,3 +114,42 @@ jobs:
         run: |
           python -m pip install twine
           twine upload --skip-existing --config-file .pypirc --repository pypi dist/*
+
+  deploy-docs:
+    # Publishes the documentation on the `pages` branch, as before the rewrite (the site is served from that branch)
+    needs: [docs]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: deploy-docs
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+      - uses: actions/checkout@v4
+        with:
+          ref: pages
+          path: pages
+      - uses: actions/download-artifact@v4
+        with:
+          name: docs
+          path: site
+      - name: Replace the content of the pages branch
+        run: |
+          cd pages
+          git rm -rfq .
+          cp -r ../site/. .
+          cp ../source/README.md .
+          touch .nojekyll
+          git add --all
+          if git diff --cached --quiet; then
+            echo "Nothing to push"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -qm "Rollout docs of ${GITHUB_SHA::7}"
+            git push origin pages
+          fi

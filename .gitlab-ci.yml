@@ -4,13 +4,10 @@
 
 .common_python: &common_python
   image:
-    name: docker-remote.registry.saas.cagip.group.gca/library/python:3.8-slim
+    name: docker-remote.registry.saas.cagip.group.gca/library/python:3.12-slim
 
 variables:
-  WORKON_HOME: "$CI_PROJECT_DIR/.cache/venvs"
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
-  PIPENV_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pipenv"
-  PIPENV_PIPFILE: "$CI_PROJECT_DIR/Pipfile"
 
 .common_tag: &common_tag
   tags:
@@ -20,16 +17,12 @@ variables:
   cache:
     paths:
       - .cache/pip
-      - .cache/pipenv
-      - .cache/venvs
     policy: pull-push
 
 .pull_cache: &pull_cache
   cache:
     paths:
       - .cache/pip
-      - .cache/pipenv
-      - .cache/venvs
     policy: pull
 
 stages:
@@ -56,7 +49,7 @@ lint:
       - branches
     changes:
       - .gitlab-ci.yml
-      - Pipfile
+      - pyproject.toml
       - lrtree/**/*
 
 install:
@@ -64,15 +57,13 @@ install:
   artifacts:
     paths:
       - build.env
-      - Pipfile.lock
   <<: *global_cache
   <<: *common_tag
   <<: *common_python
   script:
-    - pip install "pipenv<2022.10.4"
-    - pipenv install
-    - pipenv run python -c 'import lrtree; print(lrtree.__version__)'  # otherwise next line doesn't error
-    - echo export APPLICATION_TAG_VERSION=`pipenv run python -c 'import lrtree; print(lrtree.__version__)'` >> build.env
+    - pip install -e .
+    - python -c 'import lrtree; print(lrtree.__version__)'  # otherwise next line doesn't error
+    - echo export APPLICATION_TAG_VERSION=`python -c 'import lrtree; print(lrtree.__version__)'` >> build.env
   only:
     - master
 
@@ -86,17 +77,16 @@ test:
   <<: *common_tag
   <<: *common_python
   script:
-    - pip install "pipenv<2022.10.4"
-    - pipenv install -d --skip-lock
-    - pipenv run coverage run --source lrtree/ -m pytest
-    - pipenv run coverage report
-    - pipenv run coverage xml
+    - pip install -e ".[test]"
+    - coverage run --source lrtree/ -m pytest
+    - coverage report
+    - coverage xml
   only:
     refs:
       - branches
     changes:
       - .gitlab-ci.yml
-      - Pipfile
+      - pyproject.toml
       - lrtree/**/*
       - tests/**/*
 
@@ -106,8 +96,8 @@ security:
   <<: *common_python
   <<: *common_tag
   script:
-    - pip install "pipenv<2022.10.4"
-    - pipenv run bandit -r lrtree
+    - pip install bandit
+    - bandit -r lrtree
 
 quality_check:
   stage: sonar_check
@@ -138,12 +128,12 @@ document:
   <<: *common_tag
   script:
     - . ./build.env
-    - pip install "pipenv<2022.10.4"
     - apt update
     - apt install -y make libpq-dev gcc git
+    - pip install -e ".[docs]"
     - cd docs
-    - pipenv run make clean
-    - pipenv run make html
+    - make clean
+    - make html
     - git config --global http.sslverify false
     - git config --global user.name "$GITLAB_USER_NAME"
     - git config --global user.email "$GITLAB_USER_EMAIL"
@@ -183,15 +173,14 @@ deploy:
   script:
     - apt-get update
     - apt-get install -y wget
-    - pip install "pipenv<2022.10.4"
-    - pipenv run python3 setup.py sdist bdist_wheel
-    - python3 setup.py sdist bdist_wheel
+    - pip install build twine
+    - python -m build
     - wget -qO - ${PKI}/cacreditagricoleserver.crt >> cacreditagricoleserver.crt
     - wget -qO - ${PKI}/rca_credit_agricole_group.crt >> rca_credit_agricole_group.crt
     - cat cacreditagricoleserver.crt rca_credit_agricole_group.crt > credit_agricole_bundle.crt
     - 'echo TARGET REPOSITORY : ${ARTI_PYPI_SCRATCH_REGISTRY}'
     - echo "${ARTI_REGISTRY}/artifactory/api/pypi/${ARTI_PYPI_SCRATCH_REGISTRY}" >> .pypirc
-    - pipenv run twine upload --cert credit_agricole_bundle.crt --config-file .pypirc --repository arti dist/*
+    - twine upload --cert credit_agricole_bundle.crt --config-file .pypirc --repository arti dist/*
   only:
    - master
 
