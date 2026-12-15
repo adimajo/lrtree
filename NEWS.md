@@ -18,8 +18,9 @@ fitted with 1.0.0 give different results and the objects are not compatible.
   `_fit_parallelized` take `fit_kwargs` first, `class_kwargs` being optional.
 * `_set_early_stopping`: unknown rules are ignored with a warning; asking for rules and getting none of them
   raises a `ValueError`.
-* Python >= 3.10, pandas >= 2.0, scikit-learn >= 1.4. Travis and `setup.py`'s metadata are replaced by
-  `pyproject.toml` and a GitHub Actions workflow.
+* Python >= 3.10, pandas >= 2.0, scikit-learn >= 1.4. `setup.py`, `Pipfile`, `requirements*.txt` and
+  Travis are replaced by `pyproject.toml` and a GitHub Actions workflow; the internal GitLab pipeline now uses a
+  Python 3.12 image and pip instead of pipenv.
 
 ## Bug fixes
 
@@ -41,6 +42,9 @@ fitted with 1.0.0 give different results and the objects are not compatible.
 * Early stopping rules were crossed (`low improvement` only for the Gini, `low variation` only for AIC / BIC);
   EM never incremented its iteration counter inside the loop. A second `fit` kept the best criterion and the
   criterion history of the first one.
+* The convergence warnings of the global regression (fitted before the chains) were not silenced by the scoped
+  filter and reached the user.
+* `Processing(merge_threshold=...)` was stored but never used: it is now the p-value over which levels are merged.
 * `_check_args` was skipped when the features were treated, iterated over every element of `y`, and a `pd.Series`
   `y` with a non-default index was misaligned.
 * `grouping` assigned through `.iloc` with a boolean mask (an error on pandas 3), `np.in1d`, `np.NaN`,
@@ -61,11 +65,16 @@ fitted with 1.0.0 give different results and the objects are not compatible.
 
 ## New
 
+* `fit` returns the model (`Lrtree(...).fit(X, y).predict(X)`); `class_num`, `max_iter`, `burn_in`, `nb_init`,
+  `tree_depth`, `min_samples_leaf` and `tol` are validated with a clear error instead of an obscure one later.
+* The README example runs (it used `load_boston`, removed from scikit-learn, and described `best_logreg` as a list).
+* Dependabot for the GitHub actions and the pip dependencies; the documentation is published again on the `pages`
+  branch from the GitHub workflow.
 * `Lrtree(random_state=...)` for reproducible fits; `Lrtree(logreg_kwargs=...)` to configure the regressions;
   `fit(min_samples_leaf=...)`; `Lrtree.generate_data` uses `numpy.random.default_rng`.
 * `benchmarks/`: Python port of glmtree's benchmark with a comparison of the results (see `benchmarks/README.md`).
 * Missing values of a categorical feature are a level of their own (`discretization.as_categories`): with pandas
   3's string dtype `astype(str)` kept them missing and merging the levels failed.
 * `lrtree-consistency` and `lrtree-realdata` console scripts (`lrtree[scripts]` extra); `TQDM_DISABLE` switches
-  the progress bars off; `Pipfile`, `requirements*.txt` and a `setup.py` shim are kept for the internal GitLab pipeline.
+  the progress bars off.
 * `CLAUDE.md` describes the design and the commands.

@@ -138,33 +138,46 @@ You can build the documentation with `sphinx-build docs/source docs/build/html` 
 see [benchmarks/README.md](benchmarks/README.md).
 
 ## Utilization
-The package provides [sklearn-like](https://scikit-learn.org/stable) interface.
+The package provides [sklearn-like](https://scikit-learn.org/stable) interface (`fit` returns the model).
 
-Loading [sample data](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_boston.html) for regression task:
+Loading [sample data](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html)
+for a binary classification task:
 
 ```python
-from sklearn.datasets import load_boston
+from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
 
-X, y = load_boston(return_X_y=True)
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)
 ```
 
-The trained model consists of a fitted `sklearn.tree.DecisionTreeClassifier` class for segmentation of a data and
-`sklearn.linear_model.LogisticRegression` regressions for each node a of a tree in a form of python list.
+The trained model consists of a fitted `sklearn.tree.DecisionTreeClassifier` for the segmentation of the data
+(`best_link`) and one `sklearn.linear_model.LogisticRegression` for each segment (`best_logreg`, a dictionary
+indexed by the label of the segment).
 
 The snippet to train the model and make a prediction:
 ```python
 from lrtree import Lrtree
 
-model = Lrtree(criterion="bic", ratios=(0.7,), class_num=2, max_iter=100)
+model = Lrtree(criterion="bic", class_num=4, max_iter=100, random_state=0)
 
-# Fitting the model
-model.fit(X_train, y_train)
+# Fitting the model (the chain is stochastic: use random_state for reproducible fits)
+model.fit(X_train, y_train, tree_depth=3)
 
 # Make a prediction on a fitted model
 model.predict(X_test)
+model.predict_proba(X_test)
 ```
+
+Categorical features need a `pandas.DataFrame`; they are declared when fitting. `group` merges their levels and
+`discretize` discretizes the numerical features, inside each segment:
+```python
+model = Lrtree(class_num=4, discretize=True, group=True, random_state=0)
+model.fit(X_df, y, categorical=["job", "housing"])
+```
+
+The regressions of the segments can be configured with `logreg_kwargs` (arguments of
+`sklearn.linear_model.LogisticRegression`), e.g. `Lrtree(logreg_kwargs={"C": 0.1})`.
 
 If you installed the additional dependencies for scripts, you can also run directly from the command line:
 ```bash
