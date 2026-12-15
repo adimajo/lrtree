@@ -15,6 +15,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 
 from lrtree import Lrtree
+from lrtree.logreg import regularization
 
 DATA_DIR = Path(__file__).parent / "data"
 REFERENCE_DIR = Path(__file__).parent / "reference"
@@ -123,7 +124,7 @@ def prepare(train: pd.DataFrame, test: pd.DataFrame) -> tuple:
 # ---- competitors ------------------------------------------------------------------------
 
 def method_logit(X_train, X_test, y_train, rep, sem_iter):
-    model = LogisticRegression(C=np.inf, max_iter=2000).fit(X_train, y_train)
+    model = LogisticRegression(**regularization(np.inf), max_iter=2000).fit(X_train, y_train)
     return {"p": model.predict_proba(X_test)[:, 1], "segments": 1}
 
 
