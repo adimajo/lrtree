@@ -117,3 +117,28 @@ def test_missing_categorical_levels_are_a_level_of_their_own():
     X["y"] = ((X["g"] == "a") ^ (rng.random(300) < 0.1)).astype(int)
     processing = Processing(target="y", group=True).fit(X, ["g"])
     assert processing.transform(X).shape[0] == 300
+
+
+def test_merge_threshold_is_used():
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame({"g": rng.choice(list("abc"), 600)})
+    # b and c are close but not identical, a is far from both
+    p = {"a": 0.8, "b": 0.45, "c": 0.5}
+    X["y"] = (rng.random(600) < X["g"].map(p)).astype(int)
+    # levels are merged when the p-value of their independence test is over the threshold
+    merging = Processing(target="y", group=True, merge_threshold=1e-6).fit(X, ["g"])
+    keeping = Processing(target="y", group=True, merge_threshold=0.99).fit(X, ["g"])
+    assert merging.X_train.shape[1] < keeping.X_train.shape[1]
+
+
+def test_green_clust():
+    from lrtree.discretization import green_clust
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame({"g": rng.choice(list("abcdef"), 1200)})
+    p = {"a": 0.1, "b": 0.12, "c": 0.5, "d": 0.52, "e": 0.9, "f": 0.88}
+    X["y"] = (rng.random(1200) < X["g"].map(p)).astype(int)
+    clustered, mapping = green_clust(X, "g", "y", 3)
+    assert clustered["g"].nunique() == 3
+    # levels with the same risk end up together
+    assert mapping["a"] == mapping["b"] and mapping["c"] == mapping["d"] and mapping["e"] == mapping["f"]
+    assert len({mapping["a"], mapping["c"], mapping["e"]}) == 3
