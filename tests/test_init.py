@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 import lrtree
 
@@ -102,3 +103,11 @@ def test_validation_criterion(caplog):
     assert caplog.records[0].message == (
         "No need to penalize the log-likelihood when a validation set is used. Using log-likelihood "
         "instead of AIC/BIC.")
+
+
+@pytest.mark.parametrize("kwargs", [{"class_num": 1}, {"max_iter": 0}, {"burn_in": -1}, {"class_num": 2.5},
+                                    {"max_iter": True}, {"max_iter": "10"}])
+def test_integer_arguments_are_validated(kwargs):
+    with pytest.raises(ValueError):
+        lrtree.Lrtree(**kwargs)
+    lrtree.Lrtree(class_num=np.int64(3), max_iter=np.int64(5), burn_in=0)

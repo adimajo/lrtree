@@ -237,7 +237,8 @@ def discretize_feature(X: pd.DataFrame, var: str, var_predite: str):
     return X, binning
 
 
-def categorie_data_bin_train(data: pd.DataFrame, var_cible, categorical=None, discretize=True, group=True):
+def categorie_data_bin_train(data: pd.DataFrame, var_cible, categorical=None, discretize=True, group=True,
+                             merge_threshold: float = 0.2):
     """
     Binarise the categorical variables (after merging categories) and standardise the remaining numerical ones.
     Returns the data, the column labels, the encoder, the merged categories, the cuts of the discretised
@@ -248,6 +249,7 @@ def categorie_data_bin_train(data: pd.DataFrame, var_cible, categorical=None, di
     :param list categorical: list of categorical features' names
     :param bool discretize: whether to discretize continuous features
     :param bool group: whether to merge the levels of categorical features
+    :param float merge_threshold: p-value over which the levels of a categorical feature are merged
     """
     categorical = [] if categorical is None else list(categorical)
     X = data.copy()
@@ -257,7 +259,7 @@ def categorie_data_bin_train(data: pd.DataFrame, var_cible, categorical=None, di
         if column in X.columns:
             to_change.append(column)
             X[column] = as_categories(X[column])
-            X, dico = grouping(X, column, var_cible, group)
+            X, dico = grouping(X, column, var_cible, group, merge_threshold)
             merged_cat[column] = dico
 
     discret_cat = {}
@@ -518,7 +520,8 @@ def traitement_val(data: pd.DataFrame, enc: OneHotEncoder, scaler: StandardScale
 
 
 def traitement_train(data: pd.DataFrame, target: str, categorical=None, discretize=False, group=False,
-                     clean_extremes: bool = False, legacy_schema: bool = False) -> tuple:
+                     clean_extremes: bool = False, legacy_schema: bool = False,
+                     merge_threshold: float = 0.2) -> tuple:
     """
     Treats the training data (extreme values, categorical variables, normalisation)
 
@@ -529,6 +532,7 @@ def traitement_train(data: pd.DataFrame, target: str, categorical=None, discreti
     :param bool group: whether to merge the levels of categorical features
     :param bool clean_extremes: whether to replace sentinel values (see :func:`extreme_values`)
     :param bool legacy_schema: recode the target / flags specific to the in-house credit datasets
+    :param float merge_threshold: p-value over which the levels of a categorical feature are merged
     :return: processed data, labels of columns, encoder for categorical data, scaler for numerical data, merged
         categories, discretisation cuts and number of numerical columns
     :rtype: tuple
@@ -543,7 +547,8 @@ def traitement_train(data: pd.DataFrame, target: str, categorical=None, discreti
         var_cible=target,
         categorical=categorical,
         discretize=discretize,
-        group=group)
+        group=group,
+        merge_threshold=merge_threshold)
     return X, labels, enc, scaler, merged_cat, discrete_cat, len_col_num
 
 
@@ -583,7 +588,7 @@ class Processing:
         # Application sur train
         X, self.labels, self.enc, self.scaler, self.merged_cat, self.discrete_cat, len_col_num = traitement_train(
             data=X, target=self.target, categorical=self.cat_cols, discretize=self.discretize,
-            group=self.group, clean_extremes=self.clean_extremes
+            group=self.group, clean_extremes=self.clean_extremes, merge_threshold=self.merge_threshold
         )
         if len_col_num != len(self.num_cols) - (len(self.discrete_cat) if self.discretize else 0):
             raise ValueError("Inconsistent number of numerical columns after treatment.")
