@@ -73,9 +73,9 @@ Pitfalls:
 - pandas 3 copy-on-write: no chained assignment, no `inplace=True` on a column; sklearn 1.8 deprecates
   `penalty=` in `LogisticRegression` (tests use `C=` only).
 - `creditcard.csv` at the repo root is a 144 MB untracked Kaggle file: it is gitignored, never commit it.
-- `.gitlab-ci.yml` and `.pypirc` target internal infrastructure (python 3.8 image, pipenv, `python setup.py
-  sdist bdist_wheel`) and are deliberately untouched: hence `Pipfile`, `requirements*.txt` and the `setup.py` shim
-  (metadata are in `pyproject.toml`) are kept.
+- `.gitlab-ci.yml` (internal pipeline: Python 3.12 image, `pip install -e ".[test]"`, `python -m build`, Artifactory
+  upload) and `.pypirc` target internal infrastructure; the pipeline can only run on GitLab, so test changes there
+  on a branch. All the metadata and dependencies are in `pyproject.toml` (no `setup.py`, `Pipfile` or `requirements*.txt`).
 - `tikzplotlib` (used by `_command_line/consistency.py`) does not import with matplotlib 3.11: not a test dependency.
 
 ## Conventions
