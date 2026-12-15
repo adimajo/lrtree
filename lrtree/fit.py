@@ -534,7 +534,16 @@ def fit(self, X, y, solver: str = None, nb_init: int = 1, tree_depth: int = 10, 
         List of names of the categorical features (columns of X, which may then be of any type)
     :param int min_samples_leaf:
         Minimum number of (training) observations in a leaf of the tree
+    :return: the fitted Lrtree
+    :rtype: Lrtree
     """
+    for name, value, minimum in (("nb_init", nb_init, 1), ("tree_depth", tree_depth, 1),
+                                 ("min_samples_leaf", min_samples_leaf, 1)):
+        lrtree._check_integer(name, value, minimum)
+    if tol < 0:
+        msg = f"tol must be non-negative, got {tol!r}"
+        logger.error(msg)
+        raise ValueError(msg)
     self.tree_depth = tree_depth
     self.tol = tol
     self.min_impurity_decrease = min_impurity_decrease
@@ -552,12 +561,11 @@ def fit(self, X, y, solver: str = None, nb_init: int = 1, tree_depth: int = 10, 
         logger.info("You did not provide categorical columns names: 'group' has no effect.")
     y, self.classes_ = _check_args(X, y, self.categorical)
 
-    X, X_tree, fallback = _init_fit(self, X, y)
-    self.global_logreg = fallback
-
-    # The warnings of the optimisers of the segments' regressions are not actionable: scope the filter to the chains
+    # The warnings of the optimisers of the segments' regressions are not actionable: scope the filter to the fit
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", category=ConvergenceWarning)
+        X, X_tree, fallback = _init_fit(self, X, y)
+        self.global_logreg = fallback
         for _ in tqdm(range(nb_init), desc="!= initialisations", disable=_progress_disabled()):
             if self.algo == 'sem':
                 _fit_sem(self, X, X_tree, y, fallback)
@@ -567,6 +575,7 @@ def fit(self, X, y, solver: str = None, nb_init: int = 1, tree_depth: int = 10, 
     # Chains that never got past the burn-in: keep the best model they went through
     if self.best_link is None and self._fallback is not None:
         _set_best(self, *self._fallback)
+    return self
 
 
 def _fit_func(fit_kwargs: dict, class_kwargs: dict = None):

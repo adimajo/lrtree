@@ -435,3 +435,27 @@ def test_tqdm_disable(data, monkeypatch, capsys):
     monkeypatch.setenv("TQDM_DISABLE", "1")
     lrtree.Lrtree(class_num=3, max_iter=4, burn_in=1, random_state=0).fit(X, y, tree_depth=2)
     assert "Iterations" not in capsys.readouterr().err
+
+
+def test_fit_returns_the_model(data):
+    X, y = data
+    model = lrtree.Lrtree(class_num=3, max_iter=4, burn_in=1, random_state=0)
+    assert model.fit(X, y, tree_depth=2) is model
+    assert model.fit(X, y, tree_depth=2).predict(X).shape == (len(X),)
+
+
+@pytest.mark.parametrize("kwargs", [{"nb_init": 0}, {"tree_depth": 0}, {"min_samples_leaf": 0}, {"tol": -1.},
+                                    {"nb_init": 1.5}])
+def test_fit_arguments_are_validated(data, kwargs):
+    X, y = data
+    with pytest.raises(ValueError):
+        lrtree.Lrtree(max_iter=2).fit(X, y, **kwargs)
+
+
+def test_fit_silences_convergence_warnings_everywhere(data):
+    """Including the global regression fitted before the chains (a single iteration of lbfgs never converges)"""
+    X, y = data
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        lrtree.Lrtree(class_num=3, max_iter=3, logreg_kwargs={"max_iter": 1}, random_state=0).fit(X, y, tree_depth=2)
+    assert not [w for w in caught if "converge" in str(w.message).lower()]
