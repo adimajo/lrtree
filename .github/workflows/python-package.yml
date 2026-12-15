@@ -94,26 +94,24 @@ jobs:
 
   publish:
     # Same as before the rewrite: every push to master uploads the version of the package to PyPI;
-    # --skip-existing makes it a no-op when the version was not bumped
+    # skip-existing makes it a no-op when the version was not bumped.
+    # Trusted publishing: no stored secret, PyPI trusts this workflow (project settings > Publishing on PyPI:
+    # owner adimajo, repository lrtree, workflow python-package.yml, environment pypi)
     needs: [lint, test, docs, build]
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
       - name: Upload to PyPI
-        env:
-          TWINE_USERNAME: ${{ secrets.TWINE_USERNAME }}
-          TWINE_PASSWORD: ${{ secrets.TWINE_PASSWORD }}
-        run: |
-          python -m pip install twine
-          twine upload --skip-existing --config-file .pypirc --repository pypi dist/*
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
 
   deploy-docs:
     # Publishes the documentation on the `pages` branch, as before the rewrite (the site is served from that branch)

@@ -68,6 +68,7 @@ fitted with 1.0.0 give different results and the objects are not compatible.
 * `fit` returns the model (`Lrtree(...).fit(X, y).predict(X)`); `class_num`, `max_iter`, `burn_in`, `nb_init`,
   `tree_depth`, `min_samples_leaf` and `tol` are validated with a clear error instead of an obscure one later.
 * The README example runs (it used `load_boston`, removed from scikit-learn, and described `best_logreg` as a list).
+* The upload to PyPI uses trusted publishing (no `TWINE_*` secret anymore).
 * Dependabot for the GitHub actions and the pip dependencies; the documentation is published again on the `pages`
   branch from the GitHub workflow.
 * `lrtree.logreg.regularization(C)`: the `LogisticRegression` arguments for a given `C`, as scikit-learn 1.10
