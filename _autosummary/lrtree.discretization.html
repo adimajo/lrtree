@@ -1,22 +1,21 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../">
 <head>
-  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>lrtree.discretization &mdash; lrtree 1.0.4 documentation</title>
-      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+  <title>lrtree.discretization &mdash; lrtree 1.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
   
-        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
-        <script src="../_static/jquery.js"></script>
-        <script src="../_static/underscore.js"></script>
-        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script src="../_static/doctools.js"></script>
-        <script src="../_static/sphinx_highlight.js"></script>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=fc837d61"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -29,11 +28,15 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
-            <a href="../index.html" class="icon icon-home"> lrtree
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            lrtree
           </a>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" />
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
   </form>
@@ -42,15 +45,7 @@
               <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="lrtree.html">lrtree</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="lrtree.html#lrtree.Lrtree"><code class="docutils literal notranslate"><span class="pre">Lrtree</span></code></a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">lrtree.discretization</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#lrtree.discretization.Processing"><code class="docutils literal notranslate"><span class="pre">Processing</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#lrtree.discretization.Processing.fit"><code class="docutils literal notranslate"><span class="pre">Processing.fit()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#lrtree.discretization.Processing.fit_transform"><code class="docutils literal notranslate"><span class="pre">Processing.fit_transform()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#lrtree.discretization.Processing.transform"><code class="docutils literal notranslate"><span class="pre">Processing.transform()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">lrtree.discretization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lrtree.fit.html">lrtree.fit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lrtree.generate_data.html">lrtree.generate_data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lrtree.logreg.html">lrtree.logreg</a></li>
@@ -72,7 +67,7 @@
         <div class="rst-content">
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home"></a></li>
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="lrtree.html">lrtree</a></li>
       <li class="breadcrumb-item active">lrtree.discretization</li>
       <li class="wy-breadcrumbs-aside">
@@ -85,124 +80,63 @@
            <div itemprop="articleBody">
              
   <section id="module-lrtree.discretization">
-<span id="lrtree-discretization"></span><h1>lrtree.discretization<a class="headerlink" href="#module-lrtree.discretization" title="Permalink to this heading"></a></h1>
-<p>implements data preprocessing (merging and discretization)</p>
-<dl class="py class">
-<dt class="sig sig-object py" id="lrtree.discretization.Processing">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">lrtree.discretization.</span></span><span class="sig-name descname"><span class="pre">Processing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.11)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">discretize</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#bool" title="(in Python v3.11)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merge_threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/functions.html#float" title="(in Python v3.11)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/lrtree/discretization.html#Processing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#lrtree.discretization.Processing" title="Permalink to this definition"></a></dt>
-<dd><p>Encapsulates information necessary to discretize / merge and reapply to some new data</p>
-<p class="rubric">Methods</p>
-<table class="autosummary longtable docutils align-default">
-<colgroup>
-<col style="width: 10%" />
-<col style="width: 90%" />
-</colgroup>
-<tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#lrtree.discretization.Processing.fit" title="lrtree.discretization.Processing.fit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit</span></code></a>(X, categorical)</p></td>
-<td><p>fits the preprocessing</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#lrtree.discretization.Processing.fit_transform" title="lrtree.discretization.Processing.fit_transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fit_transform</span></code></a>(X, categorical)</p></td>
-<td><p>Calls fit and then transform</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#lrtree.discretization.Processing.transform" title="lrtree.discretization.Processing.transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transform</span></code></a>(X)</p></td>
-<td><p>Preprocesses validation/test data similar to some previously seen training data</p></td>
-</tr>
-</tbody>
-</table>
-<dl class="py method">
-<dt class="sig sig-object py" id="lrtree.discretization.Processing.fit">
-<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v1.5.3)"><span class="pre">DataFrame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">categorical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/lrtree/discretization.html#Processing.fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#lrtree.discretization.Processing.fit" title="Permalink to this definition"></a></dt>
-<dd><p>fits the preprocessing</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters</dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>X</strong> (<a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v1.5.3)"><em>pandas.DataFrame</em></a>) – dataframe to merge and / or discretize (if self.discretize)</p></li>
-<li><p><strong>categorical</strong> (<a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.11)"><em>list</em></a>) – list of categorical features’ names</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="lrtree.discretization.Processing.fit_transform">
-<span class="sig-name descname"><span class="pre">fit_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v1.5.3)"><span class="pre">DataFrame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">categorical</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#list" title="(in Python v3.11)"><span class="pre">list</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/lrtree/discretization.html#Processing.fit_transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#lrtree.discretization.Processing.fit_transform" title="Permalink to this definition"></a></dt>
-<dd><p>Calls fit and then transform</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="lrtree.discretization.Processing.transform">
-<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v1.5.3)"><span class="pre">DataFrame</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/lrtree/discretization.html#Processing.transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#lrtree.discretization.Processing.transform" title="Permalink to this definition"></a></dt>
-<dd><p>Preprocesses validation/test data similar to some previously seen training data</p>
-</dd></dl>
-
-</dd></dl>
-
+<span id="lrtree-discretization"></span><h1>lrtree.discretization<a class="headerlink" href="#module-lrtree.discretization" title="Link to this heading"></a></h1>
 <p class="rubric">Functions</p>
 <table class="autosummary longtable docutils align-default">
-<colgroup>
-<col style="width: 10%" />
-<col style="width: 90%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">apply_discretization</span></code>(X, var, cut_values)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">bin_data_cate_test</span></code>(data_val, enc, categorical)</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">as_categories</span></code>(column)</p></td>
+<td><p>The levels of a categorical feature as strings.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">categorie_data_bin_test</span></code>(data_val, enc, ...)</p></td>
+<td><p>Data treatment of the test data, using the method (merged categories, discretisation, OneHotEncoder) learned on the train data</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">categorie_data_bin_train</span></code>(data, var_cible[, ...])</p></td>
+<td><p>Binarise the categorical variables (after merging categories) and standardise the remaining numerical ones.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">chi2_test</span></code>(liste)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">bin_data_cate_train</span></code>(data, var_cible[, ...])</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_reduction_matrix</span></code>(reductions, ...)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">categorie_data_bin_train_test</span></code>(data, data_val)</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">categorie_data_labels</span></code>(data, data_val[, ...])</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">chi2_test</span></code>(liste)</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_reduction_matrix</span></code>(reductions, ...)</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cut_points</span></code>(x, y)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">cut_points</span></code>(x, y)</p></td>
 <td><p>Computes the cut values on x to minimize the entropy (on y)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">discretize_feature</span></code>(X, var, var_predite)</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">discretize_feature</span></code>(X, var, var_predite)</p></td>
 <td><p>Discretizes the continuous variable X[var], using the target value var_predite MDPL (Minimum Description Length Principle)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">entropy</span></code>(variable)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">entropy</span></code>(variable)</p></td>
 <td><p>Computes the entropy of the variable</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">extreme_values</span></code>(data[, missing])</p></td>
-<td><p>Deals with extreme values (ex : NaN, or not filled) Creates (or not) a column signaling which values were missing</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">extreme_values</span></code>(data[, missing, legacy_schema])</p></td>
+<td><p>Deals with extreme values (ex : NaN, or not filled): sentinel values (99999, 999, 'NR'...) become missing and missing values become 0 (or a &quot;missing&quot; level for non numerical columns).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">find_cut_index</span></code>(x, y)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">find_cut_index</span></code>(x, y)</p></td>
 <td><p>Finds the best place to split x</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_index</span></code>(xo, yo, low, upp, depth)</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_index</span></code>(xo, yo, low, upp, depth)</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">green_clust</span></code>(X, var, var_predite, num_clusters)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">green_clust</span></code>(X, var, var_predite, num_clusters)</p></td>
 <td><p>GreenClust algorithm to group modalities</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grouping</span></code>(X, var, var_predite[, seuil])</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">grouping</span></code>(X, var, var_predite, group, seuil)</p></td>
 <td><p>Chi2 independence algorithm to group modalities</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">part</span></code>(xo, yo, low, upp, cut_points, depth)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">part</span></code>(xo, yo, low, upp, cut_points, depth)</p></td>
 <td><p>Recursive function with returns the cuts_points</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">stopping_criterion</span></code>(cut_idx, target, ent, depth)</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">stopping_criterion</span></code>(cut_idx, target, ent, depth)</p></td>
 <td><p>Decided whether we should cut target at cut_idx, knowing we imagine the new entropy to be</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">traitement_train</span></code>(data, target[, ...])</p></td>
-<td><p>Traite les données en gérant les valeurs extremes, les variables catégoriques et en normalisant</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">traitement_train</span></code>(data, target[, ...])</p></td>
+<td><p>Treats the training data (extreme values, categorical variables, normalisation)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">traitement_train_val</span></code>(X, X_val)</p></td>
-<td><p>Traite les données et les données de test en gérant les valeurs extremes, les variables catégoriques et en normalisant Retourne les données traitées et les labels des colonnes</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">traitement_val</span></code>(data, enc, scaler, ...)</p></td>
-<td><p>Traite les données de test en gérant les valeurs extremes, les variables catégoriques et en normalisant Retourne les données traitées</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">traitement_val</span></code>(data, enc, scaler, ...[, ...])</p></td>
+<td><p>Applies to new data the treatment (extreme values, categorical variables, normalisation) learned by <code class="xref py py-func docutils literal notranslate"><span class="pre">traitement_train()</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">update_reduction_matrix</span></code>(df, var, ...)</p></td>
 <td><p></p></td>
@@ -211,13 +145,9 @@
 </table>
 <p class="rubric">Classes</p>
 <table class="autosummary longtable docutils align-default">
-<colgroup>
-<col style="width: 10%" />
-<col style="width: 90%" />
-</colgroup>
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#lrtree.discretization.Processing" title="lrtree.discretization.Processing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Processing</span></code></a>(target[, discretize, merge_threshold])</p></td>
-<td><p>Encapsulates information necessary to discretize / merge and reapply to some new data</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">Processing</span></code>(target[, discretize, group, ...])</p></td>
+<td><p>Treatment of the features of a segment: merging of the levels of categorical features, discretisation of the numerical ones (optional), one-hot encoding and standardisation.</p></td>
 </tr>
 </tbody>
 </table>

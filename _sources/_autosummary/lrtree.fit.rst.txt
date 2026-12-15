@@ -4,27 +4,9 @@ lrtree.fit
 .. automodule:: lrtree.fit
 
    
-   
-   
-
-   
-   
    .. rubric:: Functions
 
    .. autosummary::
    
-      find_leaves
       fit
    
-   
-
-   
-   
-   
-
-   
-   
-   
-
-
-

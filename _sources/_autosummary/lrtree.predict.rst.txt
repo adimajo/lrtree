@@ -4,11 +4,6 @@ lrtree.predict
 .. automodule:: lrtree.predict
 
    
-   
-   
-
-   
-   
    .. rubric:: Functions
 
    .. autosummary::
@@ -17,15 +12,3 @@ lrtree.predict
       predict
       predict_proba
    
-   
-
-   
-   
-   
-
-   
-   
-   
-
-
-

@@ -4,14 +4,11 @@ lrtree.logreg
 .. automodule:: lrtree.logreg
 
    
-   
-   
+   .. rubric:: Functions
 
+   .. autosummary::
    
-   
-   
-
-   
+      regularization
    
    .. rubric:: Classes
 
@@ -20,11 +17,3 @@ lrtree.logreg
       LogRegSegment
       PossiblyOneClassReg
    
-   
-
-   
-   
-   
-
-
-

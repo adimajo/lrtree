@@ -1,7 +1,6 @@
 [![PyPI version](https://badge.fury.io/py/lrtree.svg)](https://badge.fury.io/py/lrtree)
 [![PyPI pyversions](https://img.shields.io/pypi/pyversions/lrtree.svg)](https://pypi.python.org/pypi/lrtree/)
 [![PyPi Downloads](https://img.shields.io/pypi/dm/lrtree)](https://img.shields.io/pypi/dm/lrtree)
-[![Build Status](https://app.travis-ci.com/adimajo/lrtree.svg?branch=master)](https://app.travis-ci.com/adimajo/lrtree)
 ![Python package](https://github.com/adimajo/lrtree/workflows/Python%20package/badge.svg)
 [![codecov](https://codecov.io/gh/adimajo/lrtree/branch/master/graph/badge.svg)](https://codecov.io/gh/adimajo/lrtree)
 
@@ -30,7 +29,7 @@ These instructions will get you a copy of the project up and running on your loc
 
 ### Prerequisites
 
-This code is supported on Python 3.8, 3.9, 3.10.
+This code is supported on Python 3.10, 3.11, 3.12 and 3.13.
 
 ### Installing the package
 
@@ -39,13 +38,13 @@ This code is supported on Python 3.8, 3.9, 3.10.
 If `git` is installed on your machine, you can use:
 
 ```PowerShell
-pipenv install git+https://github.com/adimajo/lrtree.git
+pip install git+https://github.com/adimajo/lrtree.git
 ```
 
 If `git` is not installed, you can also use:
 
 ```PowerShell
-pipenv install --upgrade https://github.com/adimajo/lrtree/archive/master.tar.gz
+pip install --upgrade https://github.com/adimajo/lrtree/archive/master.tar.gz
 ```
 
 #### Installing through the `pip` command
@@ -56,15 +55,15 @@ You can install a stable version from [PyPi](https://pypi.org/project/lrtree/) b
 pip install lrtree
 ```
 
-To run the provided scripts, `lrtree-consistency` and `lrtree-realdata`, you need a 
+To run the provided scripts, `lrtree-consistency` and `lrtree-realdata`, you need a
 few additional dependencies:
-```PowerShell
+```bash
 pip install lrtree[scripts]
 ```
 
 #### Installation guide for Anaconda
 
-The installation with the `pip` or `pipenv` command **should** work. If not, please raise an issue.
+The installation with the `pip` command **should** work. If not, please raise an issue.
 
 #### For people behind proxy(ies)...
 
@@ -114,80 +113,85 @@ You can clone this project using:
 git clone https://github.com/adimajo/lrtree.git
 ```
 
-You can install all dependencies, including development dependencies, using (note that 
-this command requires `pipenv` which can be installed by typing `pip install pipenv`):
+You can install the package with its development dependencies in a virtual environment using
+[uv](https://docs.astral.sh/uv/) (or plain `python -m venv` and `pip`):
 
-```PowerShell
-pipenv install -d
+```bash
+uv venv .venv && uv pip install -e ".[test,docs,bench]"
 ```
-
-You can build the documentation by going into the `docs` directory and typing `make html`.
-
-You can run the tests by typing `coverage run -m pytest`, which relies on packages 
-[coverage](https://coverage.readthedocs.io/en/coverage-5.2/) and [pytest](https://docs.pytest.org/en/latest/).
-
-To run the tests in different environments (one for each version of Python), install `pyenv` (see [the instructions here](https://github.com/pyenv/pyenv)),
-install all versions you want to test (see [tox.ini](tox.ini)), e.g. with `pyenv install 3.7.0` and run 
-`pipenv run pyenv local 3.7.0 [...]` (and all other versions) followed by `pipenv run tox`.
- 
-## Python Environment 
-The project uses `pipenv`. [An interesting resource](https://realpython.com/pipenv-guide/).
-
-To download all the project dependencies in order to then port them to a machine that had limited access to the internet, you must use the command
-`pipenv lock -r > requirements.txt` which will transform the `Pipfile` into a `requirements.txt`.
-
-## Installation
-To install a virtual environment as well as all the necessary dependencies, you must use the `pipenv install` command for production use 
-or the command `pipenv install -d` for development use.
 
 ## Tests
 
 The tests are based on `pytest` and are stored in the `tests` folder. They can all be launched with the command
-`pytest` in at the root of the project.
-The test coverage can be calculated thanks to the `coverage` package, which is also responsible for launching the tests. 
-The command to use is `coverage run -m pytest`. We can then obtain a graphic summary in the form of an HTML page 
-using the `coverage html` command which creates or updates the `htmlcov` folder from which we can open the `index.html` file.
+`pytest` at the root of the project.
+The test coverage is computed with `coverage run --source lrtree -m pytest`, followed by `coverage report`
+(or `coverage html`, which creates the `htmlcov` folder from which `index.html` can be opened).
+The code is linted with `flake8` (configuration in `.flake8`).
+
+## Documentation
+
+You can build the documentation with `sphinx-build docs/source docs/build/html` (needs the `docs` extra).
+
+## Benchmarks
+
+`benchmarks/` reproduces the benchmark of the R package [glmtree](https://github.com/adimajo/glmtree) in Python,
+see [benchmarks/README.md](benchmarks/README.md).
 
 ## Utilization
-The package provides [sklearn-like](https://scikit-learn.org/stable) interface.
+The package provides [sklearn-like](https://scikit-learn.org/stable) interface (`fit` returns the model).
 
-Loading [sample data](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_boston.html) for regression task:
+Loading [sample data](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html)
+for a binary classification task:
 
 ```python
-from sklearn.datasets import load_boston
+from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
 
-X, y = load_boston(return_X_y=True)
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25)
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)
 ```
 
-The trained model consists of a fitted `sklearn.tree.DecisionTreeClassifier` class for segmentation of a data and
-`sklearn.linear_model.LogisticRegression` regressions for each node a of a tree in a form of python list.
+The trained model consists of a fitted `sklearn.tree.DecisionTreeClassifier` for the segmentation of the data
+(`best_link`) and one `sklearn.linear_model.LogisticRegression` for each segment (`best_logreg`, a dictionary
+indexed by the label of the segment).
 
 The snippet to train the model and make a prediction:
 ```python
 from lrtree import Lrtree
 
-model = Lrtree(criterion="bic", ratios=(0.7,), class_num=2, max_iter=100)
+model = Lrtree(criterion="bic", class_num=4, max_iter=100, random_state=0)
 
-# Fitting the model
-model.fit(X_train, y_train)
+# Fitting the model (the chain is stochastic: use random_state for reproducible fits)
+model.fit(X_train, y_train, tree_depth=3)
 
 # Make a prediction on a fitted model
 model.predict(X_test)
+model.predict_proba(X_test)
 ```
 
+Categorical features need a `pandas.DataFrame`; they are declared when fitting. `group` merges their levels and
+`discretize` discretizes the numerical features, inside each segment:
+```python
+model = Lrtree(class_num=4, discretize=True, group=True, random_state=0)
+model.fit(X_df, y, categorical=["job", "housing"])
+```
+
+The regressions of the segments can be configured with `logreg_kwargs` (arguments of
+`sklearn.linear_model.LogisticRegression`), e.g. `Lrtree(logreg_kwargs={"max_iter": 500})`. scikit-learn 1.10
+deprecated `C` in favour of `alpha = 1 / C`: `lrtree.logreg.regularization(C)` returns the right arguments for the
+installed version, e.g. `Lrtree(logreg_kwargs=regularization(0.1))`.
+
 If you installed the additional dependencies for scripts, you can also run directly from the command line:
-```PowerShell
+```bash
 LOGURU_LEVEL="ERROR" DEBUG="True" lrtree-consistency
 ```
 
 or
-```PowerShell
+```bash
 LOGURU_LEVEL="ERROR" TQDM_DISABLE="1" lrtree-realdata
 ```
 
 Beware: if you don't set `LOGURU_LEVEL` then it is implicitly set on DEBUG
 which will yield a lot of prints. Also, both scripts will take very long
-to complete as they test the consistency of the method for various 
+to complete as they test the consistency of the method for various
 hyperparameters and run cross-validation on 3 real datasets respectively.

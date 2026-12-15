@@ -4,20 +4,14 @@ lrtree.discretization
 .. automodule:: lrtree.discretization
 
    
-   
-   
-
-   
-   
    .. rubric:: Functions
 
    .. autosummary::
    
       apply_discretization
-      bin_data_cate_test
-      bin_data_cate_train
-      categorie_data_bin_train_test
-      categorie_data_labels
+      as_categories
+      categorie_data_bin_test
+      categorie_data_bin_train
       chi2_test
       create_reduction_matrix
       cut_points
@@ -31,13 +25,8 @@ lrtree.discretization
       part
       stopping_criterion
       traitement_train
-      traitement_train_val
       traitement_val
       update_reduction_matrix
-   
-   
-
-   
    
    .. rubric:: Classes
 
@@ -45,11 +34,3 @@ lrtree.discretization
    
       Processing
    
-   
-
-   
-   
-   
-
-
-

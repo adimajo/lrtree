@@ -4,24 +4,11 @@
 .. automodule:: lrtree
 
    
-   
-   
-
-   
-   
-   
-
-   
-   
    .. rubric:: Classes
 
    .. autosummary::
    
       Lrtree
-   
-   
-
-   
    
    .. rubric:: Exceptions
 
@@ -29,19 +16,14 @@
    
       NotFittedError
    
-   
-
-
-
 .. rubric:: Modules
 
 .. autosummary::
    :toctree:
    :recursive:
 
-   lrtree.discretization
-   lrtree.fit
-   lrtree.generate_data
-   lrtree.logreg
-   lrtree.predict
-
+   discretization
+   fit
+   generate_data
+   logreg
+   predict
