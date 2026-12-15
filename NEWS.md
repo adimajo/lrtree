@@ -61,6 +61,8 @@ fitted with 1.0.0 give different results and the objects are not compatible.
 
 ## New
 
+* `lrtree.logreg.regularization(C)`: the `LogisticRegression` arguments for a given `C`, as scikit-learn 1.10
+  deprecates `C` in favour of `alpha = 1 / C` (and `liblinear`, which the tests no longer use).
 * `Lrtree(random_state=...)` for reproducible fits; `Lrtree(logreg_kwargs=...)` to configure the regressions;
   `fit(min_samples_leaf=...)`; `Lrtree.generate_data` uses `numpy.random.default_rng`.
 * `benchmarks/`: Python port of glmtree's benchmark with a comparison of the results (see `benchmarks/README.md`).

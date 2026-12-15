@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from lrtree.logreg import LogRegSegment, PossiblyOneClassReg
+from lrtree.logreg import LogRegSegment, PossiblyOneClassReg, regularization
 
 
 def test_single_class_predict_returns_labels():
@@ -33,9 +33,11 @@ def test_sample_weight_is_used():
 
 
 def test_logreg_segment_forwards_parameters():
-    model = LogRegSegment(solver="saga", C=0.01, tol=1e-2)
-    assert (model.solver, model.C, model.tol) == ("saga", 0.01, 1e-2)
-    assert model.get_params()["C"] == 0.01
+    regularized = regularization(0.01)
+    model = LogRegSegment(solver="saga", tol=1e-2, **regularized)
+    assert (model.solver, model.tol) == ("saga", 1e-2)
+    assert all(getattr(model, key) == value for key, value in regularized.items())
+    assert all(model.get_params()[key] == value for key, value in regularized.items())
     assert model.get_params()["discretize"] is False
     assert "LogRegSegment" in repr(model)
     with pytest.raises(TypeError):
@@ -70,3 +72,10 @@ def test_logreg_segment_categorical_features():
     # parameters survive a clone
     from sklearn.base import clone
     assert clone(model).get_params()["categorical"] == ["cat"]
+
+
+def test_regularization_helper():
+    assert regularization(2.0) in ({"C": 2.0}, {"alpha": 0.5})
+    # no regularisation, whatever the version of scikit-learn
+    assert PossiblyOneClassReg(**regularization(np.inf)).fit(
+        np.random.default_rng(0).normal(size=(40, 2)), np.arange(40) % 2) is not None

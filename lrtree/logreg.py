@@ -14,6 +14,19 @@ from lrtree.discretization import Processing, as_categories
 _LOGREG_PARAMS = tuple(sorted(set(inspect.signature(LogisticRegression.__init__).parameters) - {"self"}))
 
 
+def regularization(C: float) -> dict:
+    """
+    Arguments of :class:`sklearn.linear_model.LogisticRegression` setting the inverse of the regularisation strength
+    ``C``, whatever the version of scikit-learn: its parameter ``C`` was deprecated in version 1.10 in favour of
+    ``alpha = 1 / C``. Meant for ``logreg_kwargs``.
+
+    :param float C: inverse of the regularisation strength (``numpy.inf`` for no regularisation)
+    :returns: ``{"alpha": 1 / C}`` or ``{"C": C}``
+    :rtype: dict
+    """
+    return {"alpha": 1 / C} if "alpha" in _LOGREG_PARAMS else {"C": C}
+
+
 class PossiblyOneClassReg(LogisticRegression):
     """
     Logistic regression that also accepts a single class in the training labels (e.g. when a leaf is pure): the

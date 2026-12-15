@@ -8,7 +8,7 @@ from sklearn.tree import DecisionTreeClassifier
 
 import lrtree
 from lrtree import fit as fit_module
-from lrtree.logreg import LogRegSegment, PossiblyOneClassReg
+from lrtree.logreg import LogRegSegment, PossiblyOneClassReg, regularization
 
 
 @pytest.fixture(scope="module")
@@ -336,9 +336,10 @@ def test_min_samples_leaf_is_forwarded(data):
 def test_logreg_kwargs_are_applied(data):
     X, y = data
     model = lrtree.Lrtree(class_num=3, max_iter=3, burn_in=0, random_state=0,
-                          logreg_kwargs={"C": 0.01, "max_iter": 50})
+                          logreg_kwargs={**regularization(0.01), "max_iter": 50})
     model.fit(X, y, tree_depth=2)
-    assert all(m.C == 0.01 and m.max_iter == 50 for m in model.best_logreg.values())
+    assert all(m.max_iter == 50 and all(getattr(m, key) == value for key, value in regularization(0.01).items())
+               for m in model.best_logreg.values())
 
 
 def test_models_are_not_shared_between_iterations(data):
@@ -421,13 +422,14 @@ def test_group_without_categorical_is_a_no_op(data, caplog):
 
 def test_solver_overrides_logreg_kwargs(data):
     X, y = data
-    model = lrtree.Lrtree(class_num=3, max_iter=4, burn_in=1, logreg_kwargs={"solver": "liblinear", "C": 0.5},
-                          random_state=0)
+    model = lrtree.Lrtree(class_num=3, max_iter=4, burn_in=1,
+                          logreg_kwargs={"solver": "lbfgs", **regularization(0.5)}, random_state=0)
     model.fit(X, y, tree_depth=2)
-    assert {m.solver for m in model.best_logreg.values()} == {"liblinear"}
+    assert {m.solver for m in model.best_logreg.values()} == {"lbfgs"}
     model.fit(X, y, solver="newton-cg", tree_depth=2)
     assert {m.solver for m in model.best_logreg.values()} == {"newton-cg"}
-    assert {m.C for m in model.best_logreg.values()} == {0.5}
+    assert all(getattr(m, key) == value for m in model.best_logreg.values()
+               for key, value in regularization(0.5).items())
 
 
 def test_tqdm_disable(data, monkeypatch, capsys):
