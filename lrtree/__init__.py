@@ -62,6 +62,16 @@ def _check_ratios(validation: bool, test: bool, ratios):
         logger.warning(msg)
 
 
+def _check_integer(name: str, value, minimum: int):
+    """
+    Checks that an argument is an integer of at least ``minimum`` (booleans are not integers here)
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, np.integer)) or value < minimum:
+        msg = f"{name} must be an integer of at least {minimum}, got {value!r}"
+        logger.error(msg)
+        raise ValueError(msg)
+
+
 def _check_input_args(algo: str, validation: bool, test: bool, ratios, criterion: str):
     """
     Checks input arguments :code:`algo`, :code:`validation`, :code:`test`, :code:`ratios` and :code:`criterion`
@@ -255,6 +265,9 @@ class Lrtree:
         :param int random_state: seed of the random number generator, for reproducible fits.
         """
         _check_input_args(algo, validation, test, ratios, criterion)
+        _check_integer("class_num", class_num, 2)
+        _check_integer("max_iter", max_iter, 1)
+        _check_integer("burn_in", burn_in, 0)
 
         # Fit-specific
         self.tree_depth = None
